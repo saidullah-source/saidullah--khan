@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Saidullah Khan | Master Portfolio</title>
+    <style>
+        :root { --neon: #ff00ff; --yellow: #ffff00; --cyan: #00ffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            animation: bgMove 15s infinite alternate;
+            background-image: linear-gradient(45deg, #000, #1a001a, #000, #00051a);
+            background-size: 400% 400%;
+        }
+
+        @keyframes bgMove { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+        /* Floating Background Photo - Pura web pe ghumne wala */
+        .moving-photo {
+            position: fixed; width: 100px; height: 130px;
+            z-index: -1; opacity: 0.4;
+            border: 2px solid var(--neon); border-radius: 15px;
+            animation: fly 25s linear infinite;
+        }
+
+        @keyframes fly {
+            0% { top: 5%; left: 5%; transform: rotate(0deg); }
+            25% { top: 80%; left: 70%; transform: rotate(90deg); }
+            50% { top: 30%; left: 40%; transform: rotate(180deg); }
+            75% { top: 70%; left: 5%; transform: rotate(270deg); }
+            100% { top: 5%; left: 5%; transform: rotate(360deg); }
+        }
+
+        nav { padding: 15px; text-align: center; border-bottom: 1px solid #333; background: rgba(0,0,0,0.9); position: sticky; top:0; z-index:100; }
+        .logo { color: var(--neon); font-size: 22px; font-weight: bold; text-shadow: 0 0 10px var(--neon); }
+
+        .hero { padding: 40px 20px; text-align: center; }
+        .hero h1 { font-size: 38px; color: white; }
+        .profile-main { width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--yellow); margin-top: 15px; object-fit: cover; }
+
+        /* Skills Section - Bouncing Capsules */
+        .section-title { text-align: center; color: var(--yellow); margin: 30px 0 15px; font-size: 24px; }
+        .skills-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 15px; }
+        .skill-btn {
+            background: #111; border: 2px solid var(--cyan); padding: 8px 20px; 
+            border-radius: 50px; color: white; font-weight: bold; font-size: 13px;
+            animation: blinkSkill 2s infinite;
+        }
+        @keyframes blinkSkill { 0%, 100% { box-shadow: 0 0 5px var(--cyan); } 50% { box-shadow: 0 0 15px var(--cyan); } }
+
+        /* About Work Cards - Pink Glass */
+        .card {
+            background: rgba(255, 0, 255, 0.1); border: 2px solid var(--neon);
+            border-radius: 15px; padding: 20px; margin: 15px; border-left: 8px solid var(--neon);
+        }
+
+        /* Fast Bouncing Work Rings */
+        .work-container { padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .ring-work {
+            width: 90%; max-width: 320px; height: 110px;
+            border: 3px solid var(--neon); border-radius: 100px / 50px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            margin: 15px 0; text-decoration: none; color: white;
+            background: rgba(0,0,0,0.6);
+            animation: fastDance 2.5s ease-in-out infinite;
+        }
+
+        @keyframes fastDance {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(10px, -10px) scale(1.05) rotate(3deg); }
+        }
+        .ring-work strong { color: var(--yellow); }
+
+        /* Contact Box */
+        .contact-box { padding: 30px 20px; }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; background: #0a0a0a; border: 1.5px solid #444; color: white; border-radius: 8px; }
+        .send-btn {
+            width: 100%; padding: 15px; background: var(--yellow); color: black; 
+            font-weight: bold; border: none; border-radius: 8px; cursor: pointer;
+            animation: pulseBtn 1s infinite;
+        }
+        @keyframes pulseBtn { 0% { transform: scale(1); } 50% { transform: scale(0.97); } 100% { transform: scale(1); } }
+
+        /* Floating Sidebar */
+        .sidebar { position: fixed; right: 12px; bottom: 25px; display: flex; flex-direction: column; gap: 12px; z-index: 200; }
+        .fab { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 12px; font-weight: bold; border: 1px solid rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body>
+
+    <img src="profile.jpg" class="moving-photo" alt="moving-bg">
+
+    <nav><div class="logo">SAIDULLAH KHAN</div></nav>
+
+    <div class="hero">
+        <h1>Saidullah Khan</h1>
+        <p style="color:var(--cyan)">Professional Web Developer</p>
+        <img src="profile.jpg" class="profile-main">
+    </div>
+
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-btn">HTML</div>
+        <div class="skill-btn">CSS</div>
+        <div class="skill-btn">JavaScript</div>
+        <div class="skill-btn">UI Design</div>
+        <div class="skill-btn">React</div>
+    </div>
+
+    <h2 class="section-title">About My Work</h2>
+    <div class="card">
+        <h3>Full Stack Solution</h3>
+        <p>Aapke business ko online rank karwane aur high quality design deliver karne ki zimmedari meri hai.</p>
+    </div>
+    <div class="card">
+        <h3>Modern Tech</h3>
+        <p>Main latest framework aur advanced animations ka use karta hoon taaki user experience best rahe.</p>
+    </div>
+
+    <h2 class="section-title">My Projects</h2>
+    <div class="work-container">
+        <a href="#" class="ring-work"><strong>Yoga Web</strong><small>Live Preview</small></a>
+        <a href="#" class="ring-work"><strong>Gym Web</strong><small>Fitness UI</small></a>
+        <a href="#" class="ring-work"><strong>Coaching Web</strong><small>Education</small></a>
+        <a href="#" class="ring-work"><strong>Shop Web</strong><small>E-commerce</small></a>
+        <a href="#" class="ring-work"><strong>Beauty Parlour</strong><small>Stylish Design</small></a>
+    </div>
+
+    <div class="contact-box">
+        <h2 style="color:var(--yellow); text-align: center;">Get In Touch</h2>
+        <input type="text" id="name" placeholder="Aapka Naam" required>
+        <input type="email" id="email" placeholder="Aapka Email" required>
+        <textarea id="message" rows="4" placeholder="Apna Message Likhein..." required></textarea>
+        <button class="send-btn" onclick="sendToWhatsapp()">SEND MESSAGE (WhatsApp)</button>
+    </div>
+
+    <div class="sidebar">
+        <a href="https://wa.me/918002432270" class="fab" style="background:#25D366">WA</a>
+        <a href="https://t.me/FutureAifounder" class="fab" style="background:#0088cc">TG</a>
+        <a href="https://www.instagram.com/_xtylish__reyan_000" class="fab" style="background:#E1306C">IG</a>
+    </div>
+
+    <script>
+        function sendToWhatsapp() {
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let message = document.getElementById('message').value;
+            let number = "918002432270"; 
+
+            if(name == "" || email == "" || message == "") {
+                alert("Bhai, saari details bhariye tabhi message jayega!");
+                return;
+            }
+
+            let url = "https://wa.me/" + number + "?text=" 
+                + "🔥 *New Portfolio Inquiry* 🔥%0a%0a"
+                + "*Name:* " + name + "%0a"
+                + "*Email:* " + email + "%0a"
+                + "*Message:* " + message;
+
+            window.open(url, '_blank').focus();
+        }
+    </script>
+
+</body>
+</html>
